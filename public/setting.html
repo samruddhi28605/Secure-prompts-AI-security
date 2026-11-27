@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Settings - SECURE PROMPTS</title>
+
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <div>
+                <h2>SECURE PROMPTS</h2>
+                <span>Detection & Prevention</span>
+            </div>
+        </div>
+
+        <nav class="menu">
+
+    <a href="dashboard.html">
+        <i class="fa-solid fa-table-columns"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <a href="analyze.html">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <span>Analyze Prompt</span>
+    </a>
+
+    <a href="prompthistory.html">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <span>Prompt History</span>
+    </a>
+
+    <a href="riskreport.html">
+        <i class="fa-solid fa-chart-column"></i>
+        <span>Risk Report</span>
+    </a>
+
+    <a href="attacklog.html">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>Attack Logs</span>
+    </a>
+
+    <a href="users.html">
+        <i class="fa-solid fa-users"></i>
+        <span>Users</span>
+    </a>
+
+    <a href="setting.html" class="active">
+        <i class="fa-solid fa-gear"></i>
+        <span>Settings</span>
+    </a>
+
+</nav>
+
+        <div class="logout">
+
+            <a href="#" id="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Engine Policy & Settings</h1>
+                <p>Configure detection threshold parameters, auto-blocking, and rule engines</p>
+            </div>
+
+            <div class="profile">
+                <i class="fa-solid fa-sliders"></i>
+                <span id="user-display-name">Admin</span>
+            </div>
+
+        </header>
+
+        <!-- CYBER HUD STATUS BAR -->
+        <div class="cyber-hud-bar">
+            <div class="hud-item">
+                <span class="hud-dot"></span>
+                <span>POLICY SYNC: IN-MEMORY & DB SYNCED</span>
+            </div>
+            <div class="hud-item">
+                <i class="fa-solid fa-gears"></i>
+                <span>AUTO-BLOCK STRATEGY: ENFORCED</span>
+            </div>
+            <div class="hud-item">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>RISK THRESHOLD: 70% HIGH RISK</span>
+            </div>
+        </div>
+
+        <div id="settings-alert" class="alert-message alert-success" style="margin-bottom:20px;"></div>
+
+        <!-- OVERVIEW -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div>
+                    <p>Detection Status</p>
+                    <h2 id="card-detection-status">Enabled</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <p>Risk Threshold</p>
+                    <h2 id="card-risk-threshold">70%</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div>
+                    <p>Notifications</p>
+                    <h2 id="card-notifications">ON</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- GENERAL SETTINGS -->
+
+        <div class="card">
+
+            <h3>General Settings</h3>
+
+            <div class="form-group">
+                <label>System Name</label>
+                <input type="text" id="setting-system-name" value="Secure Prompts">
+            </div>
+
+            <div class="form-group">
+                <label>Language</label>
+                <select id="setting-language">
+                    <option value="English">English</option>
+                    <option value="Hindi">Hindi</option>
+                    <option value="Marathi">Marathi</option>
+                </select>
+            </div>
+
+        </div>
+
+        <!-- SECURITY SETTINGS -->
+
+        <div class="card">
+
+            <h3>Security Settings</h3>
+
+            <div class="form-group">
+                <label>Risk Threshold (%) [High risk threshold for auto-block / alert]</label>
+                <input type="number" id="setting-risk-threshold" min="10" max="95" value="70">
+            </div>
+
+            <div class="checkbox-group">
+
+                <label>
+                    <input type="checkbox" id="setting-detection-enabled" checked>
+                    Enable Prompt Injection Detection Engine
+                </label>
+
+                <label>
+                    <input type="checkbox" id="setting-attack-logging" checked>
+                    Enable Attack Logging
+                </label>
+
+                <label>
+                    <input type="checkbox" id="setting-risk-reports" checked>
+                    Enable Risk Reports Generation
+                </label>
+
+                <label>
+                    <input type="checkbox" id="setting-auto-block">
+                    Auto Block High-Risk Prompts
+                </label>
+
+            </div>
+
+        </div>
+
+        <!-- NOTIFICATION SETTINGS -->
+
+        <div class="card">
+
+            <h3>Notification Settings</h3>
+
+            <div class="checkbox-group">
+
+                <label>
+                    <input type="checkbox" id="setting-email-notif" checked>
+                    Email Notifications
+                </label>
+
+                <label>
+                    <input type="checkbox" id="setting-security-alerts" checked>
+                    Security Alerts
+                </label>
+
+                <label>
+                    <input type="checkbox" id="setting-weekly-reports">
+                    Weekly Reports
+                </label>
+
+                <label>
+                    <input type="checkbox" id="setting-sms-alerts">
+                    SMS Alerts
+                </label>
+
+            </div>
+
+        </div>
+
+        <!-- SAVE BUTTON -->
+
+        <button id="save-settings-btn" class="save-btn" style="display:flex; align-items:center; gap:10px;">
+            <i class="fa-solid fa-floppy-disk"></i>
+            Save Settings
+        </button>
+
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

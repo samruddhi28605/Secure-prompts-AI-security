@@ -1,0 +1,6 @@
+{
+  "name": "Secure Prompts",
+  "description": "Prompt Injection Detection & Prevention System",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

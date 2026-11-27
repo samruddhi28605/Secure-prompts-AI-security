@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sign Up - SECURE PROMPTS</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="signup-box">
+
+<h1>Create Account</h1>
+
+<div id="signup-alert" class="alert-message alert-error"></div>
+
+<form id="signup-form">
+<div class="input-row">
+
+    <div class="input-group">
+        <label>Name:</label>
+        <input type="text" id="signup-name" placeholder="👤 Enter Name" required>
+    </div>
+
+    <div class="input-group">
+        <label>Email:</label>
+        <input type="email" id="signup-email" placeholder="📧 Enter Email" required>
+    </div>
+
+</div>
+
+<div class="input-row">
+
+    <div class="input-group">
+        <label>Password:</label>
+        <input type="password" id="signup-password" placeholder="🔑 Create Password" required>
+    </div>
+
+    <div class="input-group">
+        <label>Confirm Password:</label>
+        <input type="password" id="signup-confirm-password" placeholder="🔒 Confirm Password" required>
+    </div>
+
+</div>
+
+<button type="submit">CREATE ACCOUNT</button>
+<div class="divider">
+    <span>OR SIGN UP WITH</span>
+</div>
+
+<div class="social-login">
+
+    <button type="button" class="social-btn" onclick="alert('Google Sign In is available in Enterprise edition. Please register with Email/Password for this project.')">
+        <i class="fa-brands fa-google" style="color: #ea4335;"></i>
+        <span>Google</span>
+    </button>
+
+</div>
+<p>
+    Already have an account?
+    <a href="login.html">Login</a>
+</p>
+
+</form>
+
+</div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SECURE PROMPTS — Prompt Injection Detection & Prevention System</title>
+<script>
+  // Redirect to dashboard if logged in, else login.html
+  const token = localStorage.getItem('secure_prompts_token');
+  if (token) {
+    window.location.href = 'dashboard.html';
+  } else {
+    window.location.href = 'login.html';
+  }
+</script>
+</head>
+<body>
+  <div style="background:#071923; color:#00d9ff; height:100vh; display:flex; align-items:center; justify-content:center; font-family:sans-serif;">
+    <h2>Redirecting to Secure Prompts...</h2>
+  </div>
+</body>
+</html>

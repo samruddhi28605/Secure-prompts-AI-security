@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>User Profile - SECURE PROMPTS</title>
+
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <div>
+                <h2>SECURE PROMPTS</h2>
+                <span>Detection & Prevention</span>
+            </div>
+        </div>
+
+        <nav class="menu">
+
+    <a href="dashboard.html">
+        <i class="fa-solid fa-table-columns"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <a href="analyze.html">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <span>Analyze Prompt</span>
+    </a>
+
+    <a href="prompthistory.html">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <span>Prompt History</span>
+    </a>
+
+    <a href="riskreport.html">
+        <i class="fa-solid fa-chart-column"></i>
+        <span>Risk Report</span>
+    </a>
+
+    <a href="attacklog.html">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>Attack Logs</span>
+    </a>
+
+    <a href="users.html" class="active">
+        <i class="fa-solid fa-users"></i>
+        <span>Users</span>
+    </a>
+
+    <a href="setting.html">
+        <i class="fa-solid fa-gear"></i>
+        <span>Settings</span>
+    </a>
+
+</nav>
+
+        <div class="logout">
+
+            <a href="#" id="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h1>User Profile & IAM Identity</h1>
+                <p>SecOps operator identity and audited session activity</p>
+            </div>
+
+            <div class="profile">
+                <i class="fa-solid fa-user-gear"></i>
+                <span id="user-display-name">Admin</span>
+            </div>
+
+        </header>
+
+        <!-- CYBER HUD STATUS BAR -->
+        <div class="cyber-hud-bar">
+            <div class="hud-item">
+                <span class="hud-dot"></span>
+                <span>AUTHENTICATION: JWT AUTHENTICATED</span>
+            </div>
+            <div class="hud-item">
+                <i class="fa-solid fa-key"></i>
+                <span>ROLE: SEC-OPS ADMINISTRATOR</span>
+            </div>
+            <div class="hud-item">
+                <i class="fa-solid fa-clock"></i>
+                <span>SESSION: ACTIVE</span>
+            </div>
+        </div>
+
+        <!-- SUMMARY CARDS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Prompts Analyzed</p>
+                <h2 id="user-total-analyzed">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>High Risk Detected</p>
+                <h2 id="user-high-risk-count">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Account Status</p>
+                <h2 id="user-account-status">Active</h2>
+            </div>
+
+        </section>
+
+        <!-- USER PROFILE -->
+
+        <div class="card">
+
+            <h3>User Information</h3>
+
+            <table>
+
+                <tr>
+                    <th style="width:200px;">Name</th>
+                    <td id="info-user-name">Loading...</td>
+                </tr>
+
+                <tr>
+                    <th>Email</th>
+                    <td id="info-user-email">Loading...</td>
+                </tr>
+
+                <tr>
+                    <th>Role</th>
+                    <td id="info-user-role">Administrator</td>
+                </tr>
+
+                <tr>
+                    <th>Status</th>
+                    <td class="status safe-status" id="info-user-status">Active</td>
+                </tr>
+
+                <tr>
+                    <th>Last Login</th>
+                    <td id="info-user-lastlogin">Just now</td>
+                </tr>
+
+            </table>
+
+        </div>
+
+        <!-- RECENT ACTIVITY -->
+
+        <div class="card">
+
+            <h3>Recent Activity</h3>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Activity</th>
+                        <th>Date & Time</th>
+                    </tr>
+                </thead>
+
+                <tbody id="user-activity-tbody">
+                    <tr><td colspan="2" style="text-align:center; color:#8fa2aa;">Loading activity log...</td></tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

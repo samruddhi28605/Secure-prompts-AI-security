@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Risk Report - SECURE PROMPTS</title>
+
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <div>
+                <h2>SECURE PROMPTS</h2>
+                <span>Detection & Prevention</span>
+            </div>
+        </div>
+
+        <nav class="menu">
+
+    <a href="dashboard.html">
+        <i class="fa-solid fa-table-columns"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <a href="analyze.html">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <span>Analyze Prompt</span>
+    </a>
+
+    <a href="prompthistory.html">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <span>Prompt History</span>
+    </a>
+
+    <a href="riskreport.html" class="active">
+        <i class="fa-solid fa-chart-column"></i>
+        <span>Risk Report</span>
+    </a>
+
+    <a href="attacklog.html">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>Attack Logs</span>
+    </a>
+
+    <a href="users.html">
+        <i class="fa-solid fa-users"></i>
+        <span>Users</span>
+    </a>
+
+    <a href="setting.html">
+        <i class="fa-solid fa-gear"></i>
+        <span>Settings</span>
+    </a>
+
+</nav>
+
+        <div class="logout">
+            <a href="#" id="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <div class="topbar">
+
+            <div>
+                <h1>Enterprise Risk Report</h1>
+                <p>CISO threat analytics and security risk telemetry</p>
+            </div>
+
+            <div class="profile">
+                <i class="fa-solid fa-chart-line"></i>
+                <span id="user-display-name">Admin</span>
+            </div>
+
+        </div>
+
+        <!-- CYBER HUD STATUS BAR -->
+        <div class="cyber-hud-bar">
+            <div class="hud-item">
+                <span class="hud-dot"></span>
+                <span>RISK METRICS: REAL-TIME</span>
+            </div>
+            <div class="hud-item">
+                <i class="fa-solid fa-shield-virus"></i>
+                <span>OWASP LLM TOP 10 COVERAGE: 100%</span>
+            </div>
+            <div class="hud-item">
+                <i class="fa-solid fa-bell"></i>
+                <span>SOC INCIDENT ALERTING: ACTIVE</span>
+            </div>
+        </div>
+
+        <!-- STATS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Prompts</p>
+                <h2 id="report-total">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Safe Prompts</p>
+                <h2 id="report-safe">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>High Risk</p>
+                <h2 id="report-high">0</h2>
+            </div>
+
+        </section>
+
+        <!-- CHARTS -->
+
+        <section class="charts">
+
+            <div class="card">
+
+                <h3>Risk Distribution</h3>
+
+                <div class="chart-content">
+
+                    <div class="pie-chart" id="report-pie-chart" style="width:180px; height:180px; border-radius:50%; background: conic-gradient(#00e894 0% 50%, #ffc107 50% 80%, #ff5757 80% 100%); display:flex; align-items:center; justify-content:center;">
+                        <div style="width:90px; height:90px; background:#102b37; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:bold;" id="report-pie-total">
+                            0
+                        </div>
+                    </div>
+
+                    <div class="legend">
+                        <p><span class="safe"></span>Safe - <strong id="report-legend-safe">0</strong></p>
+                        <p><span class="medium"></span>Medium - <strong id="report-legend-medium">0</strong></p>
+                        <p><span class="high"></span>High - <strong id="report-legend-high">0</strong></p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Risk Level Overview</h3>
+
+                <div class="gauge" id="report-gauge">
+
+                    <div class="gauge-inner">
+                        <h2 id="report-gauge-score">0%</h2>
+                        <p>Risk Level</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SECURITY RULES -->
+
+        <div class="card">
+
+            <h3>Most Triggered Security Rules</h3>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Rule Name</th>
+                        <th>Category</th>
+                        <th>Trigger Count</th>
+                    </tr>
+                </thead>
+
+                <tbody id="report-rules-tbody">
+                    <tr><td colspan="3" style="text-align:center; color:#8fa2aa;">Loading rules analytics...</td></tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

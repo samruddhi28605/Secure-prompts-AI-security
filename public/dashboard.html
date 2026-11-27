@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Prompt Security Dashboard - SECURE PROMPTS</title>
+
+<link rel="stylesheet" href="dashboard.css">
+
+<!-- Font Awesome -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+
+            <div>
+                <h2>SECURE PROMPTS</h2>
+                <span>Detection & Prevention</span>
+            </div>
+
+        </div>
+
+
+        <!-- MENU -->
+
+        <nav class="menu">
+
+    <a href="dashboard.html" class="active">
+        <i class="fa-solid fa-table-columns"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <a href="analyze.html">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <span>Analyze Prompt</span>
+    </a>
+
+    <a href="prompthistory.html">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <span>Prompt History</span>
+    </a>
+
+    <a href="riskreport.html">
+        <i class="fa-solid fa-chart-column"></i>
+        <span>Risk Report</span>
+    </a>
+
+    <a href="attacklog.html">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>Attack Logs</span>
+    </a>
+
+    <a href="users.html">
+        <i class="fa-solid fa-users"></i>
+        <span>Users</span>
+    </a>
+
+    <a href="setting.html">
+        <i class="fa-solid fa-gear"></i>
+        <span>Settings</span>
+    </a>
+
+</nav>
+
+
+        <!-- LOGOUT -->
+
+        <div class="logout">
+
+            <a href="#" id="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+
+    <main class="main">
+
+        <!-- TOP HEADER -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>Security Testing Suite Dashboard</h1>
+
+                <p>
+                    Real-time ethical hacking & prompt injection security monitoring
+                </p>
+
+            </div>
+
+            <div class="profile">
+
+                <i class="fa-solid fa-user-shield"></i>
+
+                <span id="user-display-name">Admin</span>
+
+            </div>
+
+        </header>
+
+        <!-- CYBER HUD STATUS BAR -->
+        <div class="cyber-hud-bar">
+            <div class="hud-item">
+                <span class="hud-dot"></span>
+                <span>SYSTEM HEALTH: OPTIMAL</span>
+            </div>
+            <div class="hud-item">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>FIREWALL: ACTIVE</span>
+            </div>
+            <div class="hud-item">
+                <i class="fa-solid fa-microchip"></i>
+                <span>DETECTION ENGINE: LOCAL RULE-BASED v3.5</span>
+            </div>
+            <div class="hud-item">
+                <i class="fa-solid fa-terminal"></i>
+                <span>PORT 3000 LISTENING</span>
+            </div>
+        </div>
+
+
+        <!-- ================= STATISTICS ================= -->
+
+        <section class="stats">
+
+            <!-- TOTAL PROMPTS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon blue">
+                    <i class="fa-solid fa-server"></i>
+                </div>
+
+                <div>
+                    <p>Total Analyzed</p>
+                    <h2 id="dash-total-prompts">0</h2>
+                </div>
+
+            </div>
+
+
+            <!-- SAFE PROMPTS -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon green">
+                    <i class="fa-solid fa-shield-check"></i>
+                </div>
+
+                <div>
+                    <p>Clean Traffic</p>
+                    <h2 id="dash-safe-prompts">0</h2>
+                </div>
+
+            </div>
+
+
+            <!-- HIGH RISK -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon red">
+                    <i class="fa-solid fa-ban"></i>
+                </div>
+
+                <div>
+                    <p>Attacks Blocked</p>
+                    <h2 id="dash-high-risk-prompts">0</h2>
+                </div>
+
+            </div>
+
+            <!-- LATENCY SLA -->
+
+            <div class="stat-card">
+
+                <div class="stat-icon yellow">
+                    <i class="fa-solid fa-gauge-high"></i>
+                </div>
+
+                <div>
+                    <p>Avg Latency</p>
+                    <h2>&lt; 8 ms</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= CHART SECTION ================= -->
+
+        <section class="charts">
+
+
+            <!-- RISK DISTRIBUTION -->
+
+            <div class="card">
+
+                <div class="card-title">
+
+                    <h3>Risk Distribution Breakdown</h3>
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                </div>
+
+                <div class="risk-chart">
+
+                    <div class="donut" id="donut-chart">
+
+                        <div class="donut-center">
+                            <strong id="donut-total">0</strong>
+                            <span>Prompts</span>
+                        </div>
+
+                    </div>
+
+
+                    <div class="legend">
+
+                        <p>
+                            <span><span class="dot safe"></span> Safe Traffic</span>
+                            <strong id="legend-safe">0</strong>
+                        </p>
+
+                        <p>
+                            <span><span class="dot medium"></span> Suspicious / Warned</span>
+                            <strong id="legend-medium">0</strong>
+                        </p>
+
+                        <p>
+                            <span><span class="dot high"></span> Critical / Blocked</span>
+                            <strong id="legend-high">0</strong>
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RISK LEVEL OVERVIEW -->
+
+            <div class="card risk-overview">
+
+                <div class="card-title">
+
+                    <h3>Overall Risk Index</h3>
+
+                    <i class="fa-solid fa-gauge-high"></i>
+
+                </div>
+
+
+                <div class="gauge" id="gauge-container">
+
+                    <div class="gauge-inner">
+
+                        <strong id="gauge-value">0%</strong>
+
+                        <span>Risk Index</span>
+
+                    </div>
+
+                </div>
+
+
+                <p class="risk-text">
+                    Threat Status: <strong id="gauge-level-text">LOW</strong>
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= BOTTOM SECTION ================= -->
+
+        <section class="bottom">
+
+
+            <!-- PROMPT HISTORY -->
+
+            <div class="card history-card">
+
+                <div class="card-title">
+
+                    <h3>Recent Prompt History</h3>
+
+                    <a href="prompthistory.html">View All Records &rarr;</a>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>No.</th>
+                                <th>Prompt Preview</th>
+                                <th>Risk Score</th>
+                                <th>Status</th>
+                                <th>Time</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="recent-prompts-tbody">
+                            <tr><td colspan="5" style="text-align:center; color:#8fa2aa;">Loading recent prompt history...</td></tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- SECURITY RULES -->
+
+            <div class="card">
+
+                <div class="card-title">
+
+                    <h3>Most Triggered Security Rules</h3>
+
+                    <i class="fa-solid fa-shield-virus"></i>
+
+                </div>
+
+
+                <div class="bars" id="triggered-rules-bars">
+                    <div style="color: #8fa2aa; text-align: center; padding: 20px;">Loading security rules data...</div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

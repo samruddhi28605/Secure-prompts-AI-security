@@ -1,0 +1,123 @@
+// Prisma Schema for Secure Prompts
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String          @id @default(uuid())
+  name         String
+  email        String          @unique
+  passwordHash String          @map("password_hash")
+  role         String          @default("User") // "Administrator" | "User"
+  status       String          @default("Active") // "Active" | "Inactive" | "Suspended"
+  lastLogin    DateTime?       @map("last_login")
+  createdAt    DateTime        @default(now()) @map("created_at")
+  analyses     PromptAnalysis[]
+  attackLogs   AttackLog[]
+  activities   UserActivity[]
+
+  @@map("users")
+}
+
+model PromptAnalysis {
+  id                     String         @id @default(uuid())
+  userId                 String?        @map("user_id")
+  prompt                 String
+  riskScore              Int            @map("risk_score")
+  riskLevel              String         @map("risk_level") // "SAFE" | "MEDIUM" | "HIGH"
+  status                 String         // "ALLOWED" | "WARNED" | "BLOCKED"
+  promptType             String         @map("prompt_type")
+  attackCategories       String         @map("attack_categories") // JSON string
+  recommendedAction      String         @map("recommended_action")
+  explanation            String
+  securityRecommendation String         @map("security_recommendation")
+  createdAt              DateTime       @default(now()) @map("created_at")
+
+  user                   User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  detectedRules          DetectedRule[]
+  attackLogs             AttackLog[]
+
+  @@map("prompt_analyses")
+}
+
+model DetectedRule {
+  id               String         @id @default(uuid())
+  promptAnalysisId String         @map("prompt_analysis_id")
+  ruleCode         String         @map("rule_code")
+  ruleName         String         @map("rule_name")
+  category         String
+  severity         String
+  scoreContribution Int           @map("score_contribution")
+  createdAt        DateTime       @default(now()) @map("created_at")
+
+  promptAnalysis   PromptAnalysis @relation(fields: [promptAnalysisId], references: [id], onDelete: Cascade)
+
+  @@map("detected_rules")
+}
+
+model AttackLog {
+  id               String         @id @default(uuid()) // e.g. AL001
+  promptAnalysisId String?        @map("prompt_analysis_id")
+  prompt           String
+  attackType       String         @map("attack_type")
+  riskScore        Int            @map("risk_score")
+  status           String         // "Blocked" | "Warning"
+  userId           String?        @map("user_id")
+  createdAt        DateTime       @default(now()) @map("created_at")
+
+  user             User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
+  promptAnalysis   PromptAnalysis? @relation(fields: [promptAnalysisId], references: [id], onDelete: SetNull)
+
+  @@map("attack_logs")
+}
+
+model SecurityRuleRecord {
+  id                String   @id @default(uuid())
+  ruleCode          String   @unique @map("rule_code")
+  name              String
+  category          String
+  description       String
+  severity          String
+  patterns          String   // JSON string
+  scoreContribution Int      @map("score_contribution")
+  enabled           Boolean  @default(true)
+  createdAt         DateTime @default(now()) @map("created_at")
+
+  @@map("security_rules")
+}
+
+model UserActivity {
+  id        String   @id @default(uuid())
+  userId    String?  @map("user_id")
+  activity  String
+  details   String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+
+  @@map("user_activity")
+}
+
+model Setting {
+  id                 String   @id @default("default_settings")
+  systemName         String   @default("Secure Prompts") @map("system_name")
+  language           String   @default("English")
+  riskThreshold      Int      @default(70) @map("risk_threshold")
+  detectionEnabled   Boolean  @default(true) @map("detection_enabled")
+  attackLogging      Boolean  @default(true) @map("attack_logging")
+  riskReports        Boolean  @default(true) @map("risk_reports")
+  autoBlock          Boolean  @default(false) @map("auto_block")
+  emailNotifications Boolean  @default(true) @map("email_notifications")
+  securityAlerts     Boolean  @default(true) @map("security_alerts")
+  weeklyReports      Boolean  @default(false) @map("weekly_reports")
+  smsAlerts          Boolean  @default(false) @map("sms_alerts")
+  updatedAt          DateTime @default(now()) @updatedAt @map("updated_at")
+
+  @@map("settings")
+}

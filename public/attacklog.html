@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Attack Logs - SECURE PROMPTS</title>
+
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+            <div>
+                <h2>SECURE PROMPTS</h2>
+                <span>Detection & Prevention</span>
+            </div>
+        </div>
+
+        <nav class="menu">
+
+    <a href="dashboard.html">
+        <i class="fa-solid fa-table-columns"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <a href="analyze.html">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <span>Analyze Prompt</span>
+    </a>
+
+    <a href="prompthistory.html">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <span>Prompt History</span>
+    </a>
+
+    <a href="riskreport.html">
+        <i class="fa-solid fa-chart-column"></i>
+        <span>Risk Report</span>
+    </a>
+
+    <a href="attacklog.html" class="active">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>Attack Logs</span>
+    </a>
+
+    <a href="users.html">
+        <i class="fa-solid fa-users"></i>
+        <span>Users</span>
+    </a>
+
+    <a href="setting.html">
+        <i class="fa-solid fa-gear"></i>
+        <span>Settings</span>
+    </a>
+
+</nav>
+
+        <div class="logout">
+
+            <a href="#" id="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Real-Time Attack Logs</h1>
+                <p>SOC incident response log of intercepted prompt injections</p>
+            </div>
+
+            <div class="profile">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span id="user-display-name">Admin</span>
+            </div>
+
+        </header>
+
+        <!-- CYBER HUD STATUS BAR -->
+        <div class="cyber-hud-bar">
+            <div class="hud-item">
+                <span class="hud-dot"></span>
+                <span>ATTACK FEED: LIVE MONITORED</span>
+            </div>
+            <div class="hud-item">
+                <i class="fa-solid fa-firewall"></i>
+                <span>AUTO-BLOCK ACTION: EXECUTED</span>
+            </div>
+            <div class="hud-item">
+                <i class="fa-solid fa-database"></i>
+                <span>PERSISTED LOGS: ACCESSIBLE</span>
+            </div>
+        </div>
+
+        <!-- SUMMARY -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p>Total Attacks</p>
+                <h2 id="attack-total">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Blocked Attacks</p>
+                <h2 id="attack-blocked">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Active/Warning Threats</p>
+                <h2 id="attack-active">0</h2>
+            </div>
+
+        </section>
+
+        <!-- ATTACK LOGS -->
+
+        <div class="card">
+
+            <h3>Recent Attack Logs</h3>
+
+            <div class="table-container">
+            <table>
+
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Prompt</th>
+                    <th>Attack Type</th>
+                    <th>Risk Score</th>
+                    <th>Status</th>
+                    <th>Time</th>
+                </tr>
+                </thead>
+
+                <tbody id="attack-logs-tbody">
+                    <tr><td colspan="6" style="text-align:center; color:#8fa2aa;">Loading detected attacks...</td></tr>
+                </tbody>
+
+            </table>
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

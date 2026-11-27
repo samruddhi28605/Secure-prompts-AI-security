@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt History - SECURE PROMPTS</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+
+            <div>
+                <h2>SECURE PROMPTS</h2>
+                <span>Detection & Prevention</span>
+            </div>
+
+        </div>
+
+        <!-- MENU -->
+
+        <nav class="menu">
+
+    <a href="dashboard.html">
+        <i class="fa-solid fa-table-columns"></i>
+        <span>Dashboard</span>
+    </a>
+
+    <a href="analyze.html">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <span>Analyze Prompt</span>
+    </a>
+
+    <a href="prompthistory.html" class="active">
+        <i class="fa-solid fa-clock-rotate-left"></i>
+        <span>Prompt History</span>
+    </a>
+
+    <a href="riskreport.html">
+        <i class="fa-solid fa-chart-column"></i>
+        <span>Risk Report</span>
+    </a>
+
+    <a href="attacklog.html">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <span>Attack Logs</span>
+    </a>
+
+    <a href="users.html">
+        <i class="fa-solid fa-users"></i>
+        <span>Users</span>
+    </a>
+
+    <a href="setting.html">
+        <i class="fa-solid fa-gear"></i>
+        <span>Settings</span>
+    </a>
+
+</nav>
+
+        <!-- LOGOUT -->
+
+        <div class="logout">
+
+            <a href="#" id="logout-btn">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </a>
+
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Enterprise Prompt History</h1>
+                <p>Audited log of analyzed prompts and threat scan results</p>
+            </div>
+
+            <div class="profile">
+                <i class="fa-solid fa-user-shield"></i>
+                <span id="user-display-name">Admin</span>
+            </div>
+
+        </header>
+
+        <!-- CYBER HUD STATUS BAR -->
+        <div class="cyber-hud-bar">
+            <div class="hud-item">
+                <span class="hud-dot"></span>
+                <span>AUDIT TRAIL: ACTIVE</span>
+            </div>
+            <div class="hud-item">
+                <i class="fa-solid fa-database"></i>
+                <span>PERSISTENCE: ENCRYPTED STORAGE</span>
+            </div>
+            <div class="hud-item">
+                <i class="fa-solid fa-file-export"></i>
+                <span>SIEM EXPORT: READY</span>
+            </div>
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-title">
+
+                <h3>Prompt History Records</h3>
+
+                <button id="export-history-btn" class="save-btn" style="padding:6px 15px; font-size:12px;">
+                    <i class="fa-solid fa-download"></i> Export JSON
+                </button>
+
+            </div>
+
+            <div class="table-container">
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>No.</th>
+                        <th>Prompt</th>
+                        <th>Risk Score</th>
+                        <th>Status</th>
+                        <th>Attack Type</th>
+                        <th>Time</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="history-tbody">
+                    <tr><td colspan="6" style="text-align:center; color:#8fa2aa;">Loading records...</td></tr>
+                </tbody>
+
+            </table>
+            </div>
+
+        </div>
+
+
+        <div class="stats">
+
+            <div class="stat-card">
+
+                <div>
+                    <p>Total Records</p>
+                    <h2 id="hist-total">0</h2>
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div>
+                    <p>Safe Prompts</p>
+                    <h2 id="hist-safe">0</h2>
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div>
+                    <p>High Risk</p>
+                    <h2 id="hist-high">0</h2>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
